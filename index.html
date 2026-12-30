@@ -98,11 +98,13 @@ function conCola(o){
   var p=Object.assign({},o,{arm:(o.arm||[]).slice()});
   miCola().forEach(function(x){
     if(x.k!==o.k||x.err)return;var d=D.hoy+' '+new Date(x.t).toTimeString().slice(0,5);
-    if(x.tipo==='Entrega')p.ent={q:x.q,d:d,r:x.recibe};else if(x.tipo==='Desarmado')p.arm=[];else{if(x.tipo==='Rearmado')p.arm=[];p.arm.push({q:x.q,d:d,c:x.cant});}
+    if(x.tipo==='Entrega')p.ent={q:x.q,d:d,r:x.recibe};else if(x.tipo==='Desarmado')p.arm=[];else{if(x.tipo==='Rearmado')p.arm=[];p.arm.push({q:x.q,d:d,c:x.cant,p:x.p});}
     p.panes=p.panes||x.panes;
   });
   p.a=suma(p.arm,function(x){return x.c;});return p;
 }
+/* Cuántos panes de cada tipo faltan armar. Null si no se sabe el detalle del pedido */
+function faltaE(o){return o.tp?o.tp.map(function(n,i){return Math.max(0,n-suma(o.arm,function(x){return x.p?x.p[i]:0;}));}):null;}
 function cargarEsc(){
   if(!CLAVE||!SOLO)return;var k=CLAVE;
   google.script.run.withSuccessHandler(function(r){
@@ -270,7 +272,7 @@ var PASOS={
     if(!t||o.preg||(!o.local&&!o.factura))return h+'</section><form class="card ff" data-fe="datos">'+(o.local?'':campo('Local','<input id="el" maxlength="60" required>'))+(t?'':campo('Panes del pedido',num('ep',null,'required')))+(o.preg?campo('Tipo','<select id="ed" required><option value="">Elegí</option>'+DETS.map(function(d){return '<option'+(d===o.det?' selected':'')+'>'+d+'</option>';}).join('')+'</select>'):'')+pie('Seguir')+'</form>';
     if(!E.f)return h+'</section><div class="em pr"><b>¿Qué estás registrando?</b></div>'+(f?'<div class="e2">'+be('arm','Armado',o.a?'Faltan '+nro(f)+' panes':'Lo preparé','si')+be('ent','Entregado','Lo recibió el cliente','si')+'</div>':be('ent','Entregado','Lo recibió el cliente','si'))+(o.a?be('desar','Desarmado','Lo desarmaron: hay que armarlo de nuevo'):'')+volver();
     if(E.f==='arm')return h+'</section><div class="em pr"><b>¿Armaste todo?</b> '+(o.a?'Faltan '+nro(f)+' panes.':'Son '+nro(f)+' panes.')+'</div><div class="e2">'+be('todo','Sí, armé los '+nro(f),'','si')+be('parte','No, una parte')+'</div>'+volver();
-    if(E.f==='parte')return h+'</section><form class="card ff" data-fe="parte">'+campo('¿Cuántos panes armaste?',num('ec',null,'required max="'+f+'"'))+campo('¿Qué faltó?','<input id="eco" maxlength="300" placeholder="Ej: 10 sin sal">')+pie('Guardar armado')+'</form>';
+    if(E.f==='parte'){var fa=faltaE(o);return h+'</section><form class="card ff" data-fe="parte"><div><b>¿Qué panes armaste?</b><br>Si lo ponés, el stock descuenta esos. Si no lo sabés, poné solo el total.</div><div class="eg">'+ORD.filter(function(i){return !fa||fa[i];}).map(function(i){return campo(TIPOS[i]+(fa?' <small>(faltan '+nro(fa[i])+')</small>':''),num('p'+i,null,'data-p="'+i+'" placeholder="0"'+(fa?' max="'+fa[i]+'"':'')));}).join('')+'</div>'+campo('Total de panes que armaste',num('ec',null,'required max="'+f+'"'))+campo('¿Qué faltó?','<input id="eco" maxlength="300" placeholder="Ej: 10 sin sal">')+pie('Guardar armado')+'</form>';}
     if(E.f==='desar')return h+'</section><form class="card ff" data-fe="desar"><div>El armado vuelve a cero y se puede escanear de nuevo.</div>'+campo('¿Por qué se desarmó?','<input id="em" maxlength="200" required placeholder="Ej: panes con fecha vieja">')+pie('Guardar desarmado')+'</form>';
     if(E.f==='rearm')return h+'</section><form class="card ff" data-fe="rearm">'+campo('¿Por qué se volvió a armar?','<input id="em" maxlength="200" required placeholder="Ej: panes con fecha vieja">')+campo('Panes que armaste',num('ec',t,'required max="'+t+'"'))+pie('Guardar')+'</form>';
     return h+'</section><form class="card ff" data-fe="ent">'+(tr?campo('Cajas que entregaste',num('ec',null,'required max="500"')):campo('Panes que entregaste',num('ec',t,'required max="'+t+'"')))+campo('¿Quién recibió?'+(tr?' <small>(si se sabe)</small>':''),'<input id="er" maxlength="60" autocomplete="off"'+(tr?'':' required')+'>')+(tr?'':'<div class="pr2"><b>¿Te devolvieron pan?</b><div class="rd"><label><input type="radio" name="dv" value="no" required><span>No</span></label><label><input type="radio" name="dv" value="si" required><span>Sí</span></label></div><div id="cdv" hidden>'+campo('¿Cuántos panes te devolvieron?',num('edo'))+'</div></div>')+campo('Comentario <small>(obligatorio si entregaste menos)</small>','<input id="eco" maxlength="300">')+(/^(Cadena|Comercio)$/.test(o.det)?'<label class="ck"><input type="checkbox" id="edem"> Hubo demora</label>':'')+pie('Guardar entrega')+'</form>';
@@ -311,7 +313,7 @@ document.addEventListener('click',function(e){
   }
 });
 document.addEventListener('change',function(e){if(e.target.name==='dv'){var s=e.target.value==='si';$('cdv').hidden=!s;if(s)$('edo').focus();}if(e.target.className==='efoto'&&e.target.files[0])fotoQR(e.target.files[0]);});
-document.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.p)$('etot').textContent=nro(suma([].slice.call(document.querySelectorAll('[data-p]')),function(i){return Number(i.value)||0;}));});
+document.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.p){var s=suma([].slice.call(document.querySelectorAll('[data-p]')),function(i){return Number(i.value)||0;});if($('etot'))$('etot').textContent=nro(s);else if($('ec'))$('ec').value=s||'';}});
 document.addEventListener('submit',function(e){
   var q=e.target.dataset.fe;if(!q)return;e.preventDefault();
   function v(i){return $(i)?$(i).value.trim():'';}function n(i){return Number(v(i)||0);}
@@ -343,7 +345,11 @@ document.addEventListener('submit',function(e){
   if(c<1)return mal('Poné la cantidad.');
   if(q==='dev')return guardarE({tipo:'Devolución',local:v('el'),cant:c,recibe:v('er'),com:co});
   if(q==='panes')return guardarE({tipo:rt,cant:c,com:co});
-  if(q==='parte')return guardarE(delPed('Armado',c,{com:co}));
+  if(q==='parte'){
+    var pp=[0,0,0,0,0,0];document.querySelectorAll('[data-p]').forEach(function(i){pp[+i.dataset.p]=Number(i.value)||0;});
+    if(tot(pp)&&tot(pp)!==c)return mal('Los panes de cada tipo suman '+nro(tot(pp))+' y el total dice '+nro(c)+'.');
+    return guardarE(delPed('Armado',c,tot(pp)?{com:co,p:pp}:{com:co}));
+  }
   if(q==='rearm')return guardarE(delPed('Rearmado',c,{motivo:v('em')}));
   if(q==='ent'){
     var dv=(document.querySelector('[name=dv]:checked')||{}).value==='si';if(dv&&n('edo')<1)return mal('Poné cuántos panes te devolvieron.');
