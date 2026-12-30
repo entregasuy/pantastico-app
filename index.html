@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Pantastico</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pantastico">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<link rel="manifest" href="app.webmanifest">
+<script src="jsQR.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12355F;--azul:#1F5592;--azul2:#2384C9;--fondo:#EEF2F7;--borde:#E1E8F0;--texto:#14263D;--gris:#4A5A6E;--rojo:#B42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);font-family:Inter,system-ui,sans-serif;color:var(--texto)}
+button{font-family:inherit}
+h2{margin:0;font-size:17px;color:var(--navy)}
+.top{background:var(--navy);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+.top>div{max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{width:132px;filter:brightness(0) invert(1)}
+.top span{font-size:13px;color:#D5E1EF;text-align:right}
+.top button{all:unset;cursor:pointer;font-weight:600;font-size:14px;color:#fff;padding:9px 13px;border:1px solid #5F7FA5;border-radius:10px;white-space:nowrap}
+main{max-width:560px;margin:auto;padding:16px 14px 48px}
+input,select{height:42px;padding:0 12px;border:1px solid #CBD6E3;border-radius:10px;background:#fff;font:500 18px Inter,sans-serif;color:var(--texto)}
+.btn{all:unset;cursor:pointer;font-weight:600;border:1px solid #CBD6E3;background:#fff;color:var(--texto);white-space:nowrap;padding:12px 16px;border-radius:10px;font-size:14px;line-height:18px}
+button:focus-visible{outline:3px solid var(--azul2);outline-offset:2px}
+.card{background:#fff;border-radius:14px;border:1px solid var(--borde);overflow:hidden}
+.hd{display:flex;gap:8px 16px;align-items:baseline;justify-content:space-between;padding:16px 18px 12px}
+.hd span,.pie{font-size:13px;color:var(--gris);line-height:1.5}
+.dif{color:var(--rojo);font-weight:700}
+.vacio{padding:30px 20px;text-align:center;color:var(--gris)}
+#entrada{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+#entrada form{width:100%;max-width:360px;display:grid;gap:14px;color:#fff}
+#entrada img{width:220px;margin:0 auto 14px;filter:brightness(0) invert(1)}
+#entrada label{font-weight:600}#entrada input{width:100%;height:52px;border:0}
+#entrada button{height:52px;border:0;border-radius:10px;background:var(--azul2);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+#eentrada{margin:0;min-height:22px;color:#FFD0CB;font-weight:600}
+.esc{display:grid;gap:14px;max-width:560px;width:100%}.eb{all:unset;box-sizing:border-box;display:block;width:100%;padding:18px;border-radius:14px;border:1px solid #CBD6E3;background:#fff;cursor:pointer;text-align:center}.eb b{display:block;font-size:17px;color:var(--navy)}.eb span{display:block;font-size:13px;color:var(--gris);margin-top:3px}.eb .efoto{position:absolute;width:1px;height:1px;opacity:0}.eb:focus-within{outline:3px solid var(--azul2);outline-offset:2px}.eb.si{background:var(--navy);border-color:var(--navy)}.eb.si b{color:#fff}.eb.si span{color:#D5E1EF}.eb:focus-visible{outline:3px solid var(--azul2);outline-offset:2px}
+.e2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.em{padding:14px 16px;border-radius:12px;line-height:1.5;font-size:15px}.em.si{background:#E3F4EA;color:#0F5A30}.em.no{background:#FDE7EA;color:#A11C13}.em.av{background:#FFF1DB;color:#6E3C00}.em.pr{background:#E1EEFA;color:var(--navy);font-size:18px}
+.ff{padding:18px;display:grid;gap:14px;line-height:1.5}.ff label{font-weight:600;font-size:15px}.ff small{font-weight:400}.ff input:not([type=checkbox]):not([type=radio]),.ff select{display:block;width:100%;height:50px;margin-top:6px;font-size:18px}.ff p{margin:0}.ff p:empty{display:none}.ff h2.el{font-size:22px}.ff .btn,.esc>.btn{text-align:center}.ff .ck{display:flex;align-items:center;gap:10px}.ck input{width:22px;height:22px;margin:0}.ef{display:grid;gap:10px}.eg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ff summary{cursor:pointer;color:var(--azul);font-weight:600;padding:6px 0}.ff details label{display:block;margin-top:10px}
+.rd{display:grid;gap:10px}.rd label{position:relative}.rd input{position:absolute;opacity:0}.rd span{display:block;padding:15px;border:1px solid #CBD6E3;border-radius:12px;text-align:center}.rd input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.rd input:focus-visible+span{outline:3px solid var(--azul2);outline-offset:2px}
+.er{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EDF1F6}.er span{display:block;font-size:13px;color:var(--gris);margin-top:2px}.er span.dif{color:var(--rojo)}.er.an b{text-decoration:line-through;font-weight:500}
+
+.visor{position:relative;border-radius:14px;overflow:hidden;background:#0B1F38;aspect-ratio:3/4;max-height:66vh;width:100%}
+.visor video{width:100%;height:100%;object-fit:cover;display:block}
+.visor i{position:absolute;inset:18% 14%;border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 999px rgba(11,31,56,.35)}</style>
+</head>
+<body>
+<div class="top"><div><img alt="Pantástico" src="data:image/png;base64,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"><span id="quien"></span><button type="button" id="salir">Salir</button></div></div>
+<main id="vista"></main>
+<div id="entrada"><form id="fentrada"><img alt="Pantástico" src="data:image/png;base64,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"><label for="centrada">Tu contraseña de chofer</label><input id="centrada" type="password" autocomplete="current-password" autocapitalize="none" required><button id="bentrar" type="submit">Entrar</button><p id="eentrada" role="alert"></p></form></div>
+<script>
+/* App de escaneo de los choferes: sola, sin el sistema. Guarda en la hoja que dice HOJA_APP en Code.gs */
+/* Esta página es solo la pantalla: los datos se guardan en la planilla, a través del sistema. Acá no hay claves ni datos */
+var SISTEMA='https://script.google.com/macros/s/AKfycbzTaV9Pqhy5JFBbg-mxPrtPmKynCBiR1Zuip5cmuZiydK3kiLBSxOz3dEyQrlSa4Eou/exec';
+var google={script:{get run(){
+  var ok,mal,o={withSuccessHandler:function(f){ok=f;return o;},withFailureHandler:function(f){mal=f;return o;}};
+  ['inicioEscaneo','guardarEscaneo','anularEscaneo'].forEach(function(n){o[n]=function(){
+    fetch(SISTEMA,{method:'POST',body:JSON.stringify({f:n,a:[].slice.call(arguments)})}).then(function(r){return r.json();}).then(function(j){if(j.falla)throw new Error(j.falla);return j.r;}).then(function(r){ok(r);},function(e){if(mal)mal(e);});
+  };});
+  return o;
+}}};var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],D=null,CH=null,CLAVE='',SOLO=true,S={v:'esc'},V={};
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function nro(n){return Math.round(n||0).toLocaleString('es-UY');}
+function fd(f){return f.slice(8,10)+'/'+f.slice(5,7);}
+function fl(f){return DIAS[new Date(f+'T12:00:00').getDay()]+' '+fd(f);}
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/^TRANSPORTADORA\s*-?\s*/,'').replace(/[^A-Z0-9]+/g,' ').trim();}
+function suma(a,fn){return a.reduce(function(s,x){return s+fn(x);},0);}
+function tot(a){return suma(a,function(n){return n;});}
+function card(t,s,c){return '<section class="card"><div class="hd"><h2>'+t+'</h2><span>'+(s||'')+'</span></div>'+c+'</section>';}
+function vacio(t){return '<div class="vacio">'+t+'</div>';}
+var TIPOS=['Avena y chía','Sésamo y girasol','Integral','Cero','Sin sal','Canela y pasas'];
+var ORD=[0,1,5,2,3,4];
+function pintar(){if(D)$('vista').innerHTML=V.esc();}
+function pedirClave(t){
+  dejarEsc();ESC=D=CH=null;ESCE=CLAVE='';$('vista').innerHTML='';$('entrada').style.display='flex';
+  $('bentrar').disabled=false;$('bentrar').textContent='Entrar';$('eentrada').textContent=t||'';$('centrada').focus();
+}
+/* ---------- Escanear ---------- */
+/* E: paso en pantalla. ESC: pedidos y registros que mandó el servidor. Lo que no se pudo enviar queda en la cola del celular */
+var E={paso:'ini'},ESC=null,ESCE='',POS='',GPS=null,ENVIA=false,COLAM=[],RUT='216575710011';
+var DETS=['Cadena','Comercio','Feriante','Transportadora'];
+var TDEV={'Depósito':'devoluciones dejadas en el depósito','Volqueta':'devoluciones dejadas en la volqueta'},TPAN={Pinchados:'Pinchados',Vencidos:'Vencidos',Etiquetas:'Poner etiquetas'};
+function cola(){try{return JSON.parse(localStorage.getItem('pantasticoCola')||'[]');}catch(e){return COLAM;}}
+function ponerCola(l){COLAM=l;try{localStorage.setItem('pantasticoCola',JSON.stringify(l));}catch(e){}}
+function miCola(){return CH?cola().filter(function(x){return x.q===CH.n;}):[];}
+function localE(s){return norm(s).replace(/^T /,'');}
+function detE(o){return DETS.filter(function(d){return d===o.det;})[0]||(/transportadora|ruta de punta/i.test(o.det||'')?'Transportadora':'');}
+function cuandoE(d){return fd(d)+' '+d.slice(11,16);}
+/* El pedido con lo que todavía no salió del celular sumado, para que no se registre dos veces sin señal */
+function conCola(o){
+  var p=Object.assign({},o,{arm:(o.arm||[]).slice()});
+  miCola().forEach(function(x){
+    if(x.k!==o.k||x.err)return;var d=D.hoy+' '+new Date(x.t).toTimeString().slice(0,5);
+    if(x.tipo==='Entrega')p.ent={q:x.q,d:d,r:x.recibe};else{if(x.tipo==='Rearmado')p.arm=[];p.arm.push({q:x.q,d:d,c:x.cant});}
+    p.panes=p.panes||x.panes;
+  });
+  p.a=suma(p.arm,function(x){return x.c;});return p;
+}
+function cargarEsc(){
+  if(!CLAVE||!SOLO)return;var k=CLAVE;
+  google.script.run.withSuccessHandler(function(r){
+    if(CLAVE!==k)return;if(!r)return pedirClave('Tu contraseña cambió. Volvé a entrar.');
+    if(r.error)ESCE=r.error;else{ESC=r;ESCE='';D.hoy=r.hoy;}
+    if(S.v==='esc'&&E.paso==='ini')pintar();
+  }).withFailureHandler(function(){if(CLAVE===k&&!ESC){ESCE='Sin conexión. Tocá «Actualizar» cuando tengas señal.';if(S.v==='esc'&&E.paso==='ini')pintar();}}).inicioEscaneo(k);
+}
+/* Manda la cola de a uno. Si el celular lo repite, el servidor guarda uno solo */
+function enviar(){
+  if(ENVIA||!CLAVE||!SOLO)return;var x=miCola().filter(function(x){return !x.err;})[0],k=CLAVE;if(!x)return;
+  var listo=false;ENVIA=true;
+  function sacar(err){ponerCola(cola().map(function(y){if(y.id===x.id&&err)y.err=err;return y;}).filter(function(y){return y.id!==x.id||err;}));}
+  function fin(m,ok){if(listo)return;listo=true;clearTimeout(tm);ENVIA=false;if(m&&E.ult===x.id){E.msg=m;E.ok=ok;}if(S.v==='esc'&&E.paso==='ini')pintar();}
+  var tm=setTimeout(function(){fin('Sin señal: quedó guardado en el celular y se envía solo cuando vuelva.',2);},45000);
+  google.script.run.withSuccessHandler(function(r){
+    if(CLAVE!==k){listo=true;clearTimeout(tm);ENVIA=false;return;}
+    if(!r){fin();return pedirClave('Tu contraseña cambió. Volvé a entrar: lo pendiente queda guardado en el celular.');}
+    if(r.error){sacar(r.error);fin('No se guardó: '+r.error,0);}
+    else{sacar();ESC=r;fin('Guardado: '+nomE(x),1);}
+    enviar();
+  }).withFailureHandler(function(){fin('Sin señal: quedó guardado en el celular y se envía solo cuando vuelva.',2);}).guardarEscaneo(k,x);
+}
+setInterval(enviar,30000);addEventListener('online',enviar);
+function nomE(x){
+  var n=x.local||(x.factura?'factura '+x.factura:'');
+  if(TDEV[x.tipo])return TDEV[x.tipo];
+  if(x.tipo==='Devolución')return 'devolución de '+n+', '+nro(x.cant==null?x.cantidad:x.cant)+' panes';
+  return x.tipo==='Retiro'?'retiro de planta, '+nro(x.p?tot(x.p):x.cantidad)+' panes':(TPAN[x.tipo]||({Armado:'armado',Rearmado:'vuelto a armar',Entrega:'entrega'})[x.tipo])+(n?' de '+n:'')+', '+nro(x.cant==null?x.cantidad:x.cant)+(x.tipo==='Entrega'&&/^Transp/.test(x.det||x.detalle||'')?' cajas':'');
+}
+function guardarE(o){
+  var id=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));
+  var x=Object.assign({id:id,t:Date.now(),co:POS,q:CH.n},o);
+  ponerCola(cola().concat([x]));E={paso:'ini',ult:id,msg:'Guardando '+nomE(x)+'…',ok:2};
+  try{navigator.vibrate&&navigator.vibrate(80);}catch(e){}
+  pintar();scrollTo(0,0);enviar();
+}
+/* Lo que dice el QR: el grande de la factura trae el número; el chico trae local, panes y tipo (y la factura, si se la agregan) */
+function leerQR(t){
+  t=String(t).trim();var m=t.match(/consultaQR\/cfe\?(\d+),\d+,[^,]*,(\d+),/);
+  if(m)return m[1]===RUT?{factura:m[2]}:{error:'Esa factura no es de Pantástico.'};
+  if(/^\d{3,8}$/.test(t))return {factura:t};
+  var p=t.split(/\t|\||;|\r?\n/).map(function(x){return x.trim();}).filter(Boolean),l=p[0]||'';
+  if(/^(pantastico\s+)?planta/i.test(l))return {ir:'retiro'};
+  if(/^(deposito|depósito|volqueta)/i.test(l))return {ir:'viaje',t:/^v/i.test(l)?'Volqueta':'Depósito'};
+  if(/^devoluc/i.test(l))return {ir:'dev'};
+  var n=p.slice(1).filter(function(x){return /^\d{1,4}$/.test(x);})[0],f=p.slice(1).filter(function(x){return /^(A\s*-?\s*)?\d{5,8}$/i.test(x);})[0],d=p.slice(1).filter(function(x){return DETS.some(function(y){return norm(y)===norm(x);});})[0];
+  if(/^https?:/i.test(l)||(!n&&!f&&!d))return {error:'Ese QR no es de un pedido de Pantástico.'};
+  return {local:l,panes:n?+n:null,factura:f?f.replace(/\D/g,''):'',det:d?DETS.filter(function(y){return norm(y)===norm(d);})[0]:''};
+}
+function buscarE(q){
+  if(q.error)return errE(q.error);
+  if(q.ir){E={paso:q.ir,t:q.t};return pintar();}
+  var ab=(ESC&&ESC.ab||[]).map(conCola),l;
+  function abrir(o,du){var d=q.det||detE(o);E={paso:'ped',o:Object.assign({},o,{det:d,preg:!d}),du:du,f:''};pintar();scrollTo(0,0);}
+  if(q.factura){
+    l=ab.filter(function(o){return o.factura===q.factura;})[0];
+    return abrir(l||conCola({k:'F'+q.factura,factura:q.factura,local:q.local||'',panes:q.panes||null,det:q.det||'',arm:[],man:1}));
+  }
+  l=ab.filter(function(o){return localE(o.local)===localE(q.local)&&(o.panes==null||!q.panes||o.panes===q.panes);}).sort(function(a,b){return a.entrega<b.entrega?-1:1;});
+  var pe=l.filter(function(o){return !o.ent;});
+  if(pe.length>1){E={paso:'elegir',l:pe,q:q};return pintar();}
+  if(pe.length)return abrir(pe[0],l.length>1);
+  if(l.length)return abrir(l[l.length-1]);
+  E={paso:'escribir',q:q,msg:'No encuentro el pedido de '+q.local+' por '+(q.panes||'?')+' panes en la carpeta. Escribí el número de factura.'};pintar();
+}
+function errE(t){E={paso:'ini',msg:t,ok:0};pintar();}
+/* Cámara en vivo: lee el QR apenas lo ve. Usa el lector del celular si lo tiene y, si no (iPhone), el de jsQR.js */
+var CAM=null;
+function cargarLector(){return window.jsQR?Promise.resolve():Promise.reject(new Error('lector'));}
+function pararCam(){if(CAM){CAM.getTracks().forEach(function(t){t.stop();});CAM=null;}}
+function abrirCam(){
+  var e=E={paso:'vivo'};pintar();scrollTo(0,0);cargarEsc();
+  function no(x){
+    if(E!==e)return;pararCam();
+    E={paso:'cam',msg:x&&x.name==='NotAllowedError'?'La cámara está bloqueada. Permitila para esta página en los ajustes del celular, o sacale una foto al QR.':'No se pudo abrir la cámara. Sacale una foto al QR o escribí la factura.'};pintar();
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return no();
+  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}).then(function(s){
+    if(E!==e)return s.getTracks().forEach(function(t){t.stop();});
+    pararCam();CAM=s;var v=$('vcam');v.srcObject=s;v.play().catch(function(){});var n=0;
+    (function otra(){
+      if(CAM!==s)return;if(E!==e||!v.isConnected)return pararCam();
+      if(!v.videoWidth)return setTimeout(otra,120);
+      var c=cuadro(v,v.videoWidth,v.videoHeight,n++%2?1500:900);
+      leerNativo(c).then(function(t){return t||(window.jsQR?leerPropio(c):'');}).catch(function(){return '';}).then(function(t){
+        if(CAM!==s||E!==e)return;if(!t)return setTimeout(otra,60);
+        var q=leerQR(t);if(q.error){$('evivo').textContent=q.error+' Apuntá al QR de la factura.';return setTimeout(otra,400);}
+        pararCam();try{navigator.vibrate&&navigator.vibrate(60);}catch(x){}buscarE(q);
+      });
+    })();
+  }).catch(no);
+}function esFac(t){return /consultaQR/.test(t);}
+/* Si en la foto salen los dos QR, prefiere el que trae la factura: tapa el que ya leyó y busca de nuevo */
+function leerPropio(c){
+  var g=c.getContext('2d',{willReadFrequently:true}),t='';
+  for(var i=0;i<3;i++){
+    var r=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(!r)break;
+    if(esFac(r.data))return r.data;t=t||r.data;
+    var l=r.location;g.fillStyle='#fff';g.beginPath();[l.topLeftCorner,l.topRightCorner,l.bottomRightCorner,l.bottomLeftCorner].forEach(function(p){g.lineTo(p.x,p.y);});g.fill();
+  }
+  return t;
+}
+function leerNativo(c){
+  if(!window.BarcodeDetector)return Promise.resolve('');
+  return Promise.resolve().then(function(){return new BarcodeDetector({formats:['qr_code']}).detect(c);}).then(function(l){l=l.map(function(x){return x.rawValue;}).filter(Boolean);return l.filter(esFac)[0]||l[0]||'';}).catch(function(){return '';});
+}
+function cuadro(o,w,h,max){var k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d',{willReadFrequently:true}).drawImage(o,0,0,c.width,c.height);return c;}
+function fotoQR(f){
+  var u=URL.createObjectURL(f),im=new Image(),e=E={paso:'cam',msg:'Leyendo el QR…',lee:1};pintar();scrollTo(0,0);
+  function no(t){if(E!==e)return;e.lee=0;e.msg=t;pintar();}
+  im.onload=function(){
+    var w=im.naturalWidth,h=im.naturalHeight,ch='';
+    leerNativo(cuadro(im,w,h,2600)).then(function(t){
+      if(esFac(t))return t;ch=t;
+      return cargarLector().then(function(){return [2000,1200,700].reduce(function(p,x){return p.then(function(t){if(esFac(t)||(t&&x<2000))return t;return new Promise(function(ok){setTimeout(function(){ok(leerPropio(cuadro(im,w,h,x))||t);},20);});});},Promise.resolve(ch));},function(er){if(ch)return ch;throw er;});
+    }).then(function(t){if(E!==e)return;if(t)buscarE(leerQR(t));else no('No se lee el QR en esa foto. Acercate, con luz y sin mover, y sacala de nuevo.');},function(){no('Falta señal para leer la foto. Escribí el número de factura.');}).then(function(){URL.revokeObjectURL(u);});
+  };
+  im.onerror=function(){no('Esa foto no se puede abrir.');};im.src=u;
+}
+function bf(t,s){return '<label class="eb si" tabindex="0"><b>'+t+'</b><span>'+s+'</span><input type="file" class="efoto" accept="image/*" capture="environment"></label>';}
+function ubicar(){
+  if(GPS!==null||!navigator.geolocation)return;
+  GPS=navigator.geolocation.watchPosition(function(p){POS=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);var g=$('gps');if(g)g.textContent='Ubicación activada';},function(){var g=$('gps');if(g&&!POS)g.textContent='Sin ubicación: activala en el celular para que quede en el mapa';},{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+}
+function dejarEsc(){pararCam();if(GPS!==null){navigator.geolocation.clearWatch(GPS);GPS=null;}POS='';if(E.paso!=='ini')E={paso:'ini'};}
+function be(a,t,s,c){return '<button type="button" class="eb'+(c?' '+c:'')+'" data-e="'+a+'"><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</button>';}
+function campo(t,h){return '<label>'+t+h+'</label>';}
+function num(id,v,at){return '<input id="'+id+'" type="number" inputmode="numeric" min="0" step="1"'+(v==null?'':' value="'+v+'"')+' '+(at||'')+'>';}
+function volver(){return '<button type="button" class="btn" data-e="ini">Volver</button>';}
+function pie(t){return '<p id="ee" class="dif" role="alert"></p><div class="ef"><button type="submit" class="eb si"><b>'+t+'</b></button>'+volver()+'</div>';}
+function filaE(x,pe){
+  var hoy=x.fecha===(ESC&&ESC.hoy),t=pe?new Date(x.t).toTimeString().slice(0,5):(hoy?'':fd(x.fecha)+' ')+x.hora.slice(0,5);
+  return '<div class="er'+(x.anulado?' an':'')+'"><div><b>'+esc(nomE(x).replace(/^./,function(c){return c.toUpperCase();}))+'</b><span>'+t+(x.factura?', factura '+esc(x.factura):'')+(x.tipo==='Retiro'?', cajones: '+nro(x.ret==null?x.retirados:x.ret)+' retirados, '+nro(x.dev==null?x.devueltos:x.dev)+' devueltos':'')+(x.devol||x.devolucion?', te devolvieron '+nro(x.devol||x.devolucion)+' panes':'')+(TDEV[x.tipo]&&(x.com||x.comentario)?', '+esc(x.com||x.comentario):'')+(x.anulado?', anulado':'')+(pe&&!x.err?', sin enviar':'')+'</span>'+(x.err?'<span class="dif">No se guardó: '+esc(x.err)+'</span>':'')+'</div>'+(x.err?'<button class="btn" data-e="quitar" data-id="'+esc(x.id)+'">Quitar</button>':!pe&&hoy&&!x.anulado?'<button class="btn" data-e="anular" data-id="'+esc(x.id)+'">Anular</button>':'')+'</div>';
+}
+V.esc=function(){return '<div class="esc">'+(PASOS[E.paso]||PASOS.ini)()+'</div>';};
+var PASOS={
+  ini:function(){
+    var co=miCola(),ma=co.filter(function(x){return x.err;}),pe=co.length-ma.length;ubicar();cargarLector().catch(function(){});if(!ESC&&!ESCE)cargarEsc();
+    var h=ESC&&ESC.prueba?'<div class="em av"><b>Prueba.</b> Lo que registres queda en la hoja «App Pantastico prueba» y todavía no cuenta. Seguí usando también Scan-IT.</div>':'';
+    if(E.msg)h+='<div class="em '+['no','si','av'][E.ok]+'" role="status">'+esc(E.msg)+'</div>';
+    if(ESCE&&!ESC)return h+'<div class="em no">'+esc(ESCE)+'</div>';
+    if(!ESC)return h+'<div class="em av">Trayendo los pedidos…</div>';
+    if(pe&&!ENVIA)h+='<div class="em av">'+nro(pe)+(pe===1?' registro guardado':' registros guardados')+' en el celular, sin enviar.</div>';
+    h+=be('vivo','Escanear factura','Apuntá al QR: armado o entregado','si')+'<div class="e2">'+be('retiro','Retiro de planta','Panes y cajones')+be('dev','Devolución de cliente','Panes que te da un local')+be('volq','Dejé en volqueta','Cuenta una vez')+be('depo','Dejé en depósito','Cuenta una vez')+be('panes','Otros panes','Pinchados, vencidos, etiquetas')+be('escribir','Escribir factura','Si no se lee el QR')+'</div>';
+    h+='<div class="pie" style="padding:0" id="gps">'+(POS?'Ubicación activada':'Buscando tu ubicación…')+'</div>';
+    var l=co.slice().reverse().map(function(x){return filaE(x,1);}).concat(ESC.mios.map(function(x){return filaE(x);}));
+    h+='<button type="button" class="btn" data-e="act">Actualizar pedidos</button>';
+    return h+card('Lo que registraste','últimos 3 días',l.length?l.join(''):vacio('Todavía no registraste nada.'));
+  },
+  vivo:function(){return '<div class="visor"><video id="vcam" playsinline muted autoplay></video><i></i></div><div class="em av" id="evivo" role="status">Apuntá al QR de la factura. Se lee solo.</div>'+be('escribir','Escribir la factura')+volver();},
+  cam:function(){return '<div class="em av" role="status">'+esc(E.msg)+'</div>'+(E.lee?'':bf('Sacar otra foto','El QR grande, de abajo a la izquierda, es el más seguro')+be('escribir','Escribir la factura'))+volver();},
+  escribir:function(){
+    var q=E.q||{};
+    return (E.msg?'<div class="em av">'+esc(E.msg)+'</div>':'')+'<form class="card ff" data-fe="escribir"><h2>Buscar el pedido</h2>'+campo('Número de factura','<input id="ef" inputmode="numeric" maxlength="8" autocomplete="off">')+'<details'+(E.sin?' open':'')+'><summary>No tiene factura</summary>'+campo('Local','<input id="el" maxlength="60" autocomplete="off" value="'+esc(q.local||'')+'">')+campo('Panes del pedido',num('ep',q.panes))+'</details>'+pie('Buscar')+'</form>';
+  },
+  elegir:function(){return '<div class="em av">Hay '+E.l.length+' pedidos iguales de '+esc(E.q.local)+'. Fijate en la factura cuál es.</div>'+E.l.map(function(o,i){return '<button type="button" class="eb" data-e="este" data-i="'+i+'"><b>'+(o.factura?'Factura '+esc(o.factura):esc(o.local))+'</b><span>Para el '+fl(o.entrega)+', '+nro(o.panes)+' panes</span></button>';}).join('')+volver();},
+  ped:function(){
+    var o=E.o,t=o.panes,f=t?Math.max(0,t-o.a):null,tr=o.det==='Transportadora';
+    var h='<section class="card ff"><h2 class="el">'+esc(o.local||'Factura '+o.factura)+'</h2><div>'+[o.factura?'Factura <b>'+esc(o.factura)+'</b>':'',t?'<b>'+nro(t)+'</b> panes':'',o.det?esc(o.det.toLowerCase()):''].filter(Boolean).join(', ')+(o.entrega?'<br>Para entregar el '+fl(o.entrega):'')+'</div>'+
+      (o.arm.length?'<div class="em '+(f===0?'si':'av')+'"><b>Armado: '+nro(o.a)+(t?' de '+nro(t):'')+'</b>'+o.arm.map(function(x){return '<br>'+esc(x.q)+', '+nro(x.c)+' panes, '+cuandoE(x.d);}).join('')+'</div>':'')+
+      (o.man?'<div class="em av">Este pedido no está en la carpeta. Revisá que los datos estén bien.</div>':'')+(E.du?'<div class="em av">Este QR no trae la factura y hay más de un pedido igual. Fijate que sea la <b>'+esc(o.factura||fd(o.entrega))+'</b>.</div>':'');
+    if(o.ent)return h+'<div class="em no"><b>Ya está entregado.</b><br>Lo entregó '+esc(o.ent.q)+' el '+cuandoE(o.ent.d)+(o.ent.r?', recibió '+esc(o.ent.r):'')+'.<br>No se puede registrar otra vez.</div>'+(o.local?be('devde','Me dio una devolución','Panes que te da este local'):'')+volver()+'</section>';
+    /* Datos que faltan: los pide una sola vez */
+    if(!t||o.preg||(!o.local&&!o.factura))return h+'</section><form class="card ff" data-fe="datos">'+(o.local?'':campo('Local','<input id="el" maxlength="60" required>'))+(t?'':campo('Panes del pedido',num('ep',null,'required')))+(o.preg?campo('Tipo','<select id="ed" required><option value="">Elegí</option>'+DETS.map(function(d){return '<option'+(d===o.det?' selected':'')+'>'+d+'</option>';}).join('')+'</select>'):'')+pie('Seguir')+'</form>';
+    if(!E.f)return h+'</section>'+(f?'<div class="em pr"><b>¿Armaste todo?</b> '+(o.a?'Faltan '+nro(f)+' panes.':'Son '+nro(f)+' panes.')+'</div><div class="e2">'+be('todo','Sí, armé los '+nro(f),'','si')+be('parte','No, una parte')+'</div>':be('rearm','Lo desarmamos y lo volví a armar','Solo si se armó de nuevo'))+be('ent','Entregar',f?'Ojo: faltan armar '+nro(f)+' panes':'',f?'':'si')+volver();
+    if(E.f==='parte')return h+'</section><form class="card ff" data-fe="parte">'+campo('¿Cuántos panes armaste?',num('ec',null,'required max="'+f+'"'))+campo('¿Qué faltó?','<input id="eco" maxlength="300" placeholder="Ej: 10 sin sal">')+pie('Guardar armado')+'</form>';
+    if(E.f==='rearm')return h+'</section><form class="card ff" data-fe="rearm">'+campo('¿Por qué se volvió a armar?','<input id="em" maxlength="200" required placeholder="Ej: panes con fecha vieja">')+campo('Panes que armaste',num('ec',t,'required max="'+t+'"'))+pie('Guardar')+'</form>';
+    return h+'</section><form class="card ff" data-fe="ent">'+(tr?campo('Cajas que entregaste',num('ec',null,'required max="500"')):campo('Panes que entregaste',num('ec',t,'required max="'+t+'"')))+campo('¿Quién recibió?'+(tr?' <small>(si se sabe)</small>':''),'<input id="er" maxlength="60" autocomplete="off"'+(tr?'':' required')+'>')+(tr?'':campo('Panes que te devolvieron <small>(si hay)</small>',num('edo',null,'placeholder="0"')))+campo('Comentario <small>(obligatorio si entregaste menos)</small>','<input id="eco" maxlength="300">')+(/^(Cadena|Comercio)$/.test(o.det)?'<label class="ck"><input type="checkbox" id="edem"> Hubo demora</label>':'')+pie('Guardar entrega')+'</form>';
+  },
+  retiro:function(){
+    return '<form class="card ff" data-fe="retiro"><h2>Retiro de planta</h2><div class="eg">'+ORD.map(function(i){return campo(TIPOS[i],num('p'+i,null,'data-p="'+i+'" placeholder="0"'));}).join('')+'</div><div class="em av">Total: <b id="etot">0</b> panes</div><div class="eg">'+campo('Cajones que retiramos',num('ert',null,'required'))+campo('Cajones que devolvemos',num('edv',null,'required'))+'</div>'+campo('¿Quién entregó en planta?','<input id="er" maxlength="60" autocomplete="off">')+campo('Comentario o vencimientos','<input id="eco" maxlength="300">')+pie('Guardar retiro')+'</form>'+(ESC?'<div class="pie" style="padding:0">Cajones sin devolver, según lo registrado acá: <b>'+nro(ESC.caj)+'</b></div>':'');
+  },
+  dev:function(){var g={};(ESC?ESC.ab:[]).forEach(function(o){if(o.local)g[o.local]=1;});return '<form class="card ff" data-fe="dev"><h2>Devolución de un cliente</h2><div>Si también le entregás, anotala al registrar la entrega.</div>'+campo('Cliente','<input id="el" list="elocs" maxlength="60" autocomplete="off" required value="'+esc(E.local||'')+'"><datalist id="elocs">'+Object.keys(g).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist>')+campo('Panes que te devolvieron',num('ec',null,'required'))+campo('¿Quién te los dio?','<input id="er" maxlength="60" autocomplete="off">')+campo('Comentario','<input id="eco" maxlength="300" placeholder="Ej: número de nota de devolución">')+pie('Guardar devolución')+'</form>';},
+  viaje:function(){var v=E.t==='Volqueta';return '<form class="card ff" data-fe="viaje"><h2>Dejé devoluciones en '+(v?'la volqueta':'el depósito')+'</h2><div>Se cuenta una vez. Si vas de nuevo, registralo de nuevo.</div>'+campo('¿De qué clientes eran?','<input id="eco" maxlength="300" autocomplete="off" value="'+esc(sinDejar())+'">')+pie('Guardar')+'</form>';},
+  panes:function(){return '<form class="card ff" data-fe="panes"><h2>Otros panes</h2>'+radios(TPAN)+campo('Cantidad de panes',num('ec',null,'required'))+campo('Comentario','<input id="eco" maxlength="300">')+pie('Guardar')+'</form>';}
+};
+/* Las devoluciones que juntó el chofer desde la última vez que dejó en volqueta o depósito */
+function sinDejar(){
+  var l=miCola().filter(function(x){return !x.err;}).reverse().concat(ESC?ESC.mios.filter(function(x){return !x.anulado;}):[]),r=[];
+  for(var i=0;i<l.length&&!TDEV[l[i].tipo];i++){var x=l[i],n=x.tipo==='Devolución'?(x.cant||x.cantidad):(x.devol||x.devolucion);if(n)r.unshift(x.local+' '+n);}
+  return r.join(', ').slice(0,300);
+}
+function radios(m){return '<div class="rd">'+Object.keys(m).map(function(k){return '<label><input type="radio" name="et" value="'+k+'" required><span>'+m[k]+'</span></label>';}).join('')+'</div>';}
+function delPed(tipo,cant,mas){var o=E.o;return Object.assign({tipo:tipo,k:o.k,local:o.local,factura:o.factura||'',entrega:o.entrega||'',panes:o.panes,det:o.det,cant:cant},mas);}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-e]');if(!b||!D||S.v!=='esc')return;var a=b.dataset.e;
+  if(a!=='vivo')pararCam();
+  if(a==='vivo')abrirCam();
+  else if(a==='ini'){E={paso:'ini'};pintar();}
+  else if(a==='retiro'||a==='dev'||a==='panes'||a==='escribir'){E={paso:a};pintar();scrollTo(0,0);}
+  else if(a==='act'){b.textContent='Actualizando…';cargarEsc();enviar();}
+  else if(a==='volq'||a==='depo'){E={paso:'viaje',t:a==='volq'?'Volqueta':'Depósito'};pintar();scrollTo(0,0);}
+  else if(a==='devde'){E={paso:'dev',local:E.o.local};pintar();scrollTo(0,0);}
+  else if(a==='este'){var o=E.l[+b.dataset.i],d=E.q.det||detE(o);E={paso:'ped',o:Object.assign({},o,{det:d,preg:!d}),f:''};pintar();scrollTo(0,0);}
+  else if(a==='todo')guardarE(delPed('Armado',E.o.panes-E.o.a));
+  else if(a==='parte'||a==='rearm'||a==='ent'){E.f=a;pintar();var i=document.querySelector('.ff input:not([type=checkbox])');if(i)i.focus();}
+  else if(a==='quitar'){ponerCola(cola().filter(function(x){return x.id!==b.dataset.id;}));pintar();}
+  else if(a==='anular'){
+    if(!confirm('¿Anular este registro? Deja de contar.'))return;b.disabled=true;b.textContent='Anulando…';
+    google.script.run.withSuccessHandler(function(r){if(!CLAVE)return;if(!r)return pedirClave('Tu contraseña cambió. Volvé a entrar.');if(r.error){E.msg=r.error;E.ok=0;}else{ESC=r;E.msg='Registro anulado.';E.ok=1;}if(S.v==='esc'&&E.paso==='ini')pintar();}).withFailureHandler(function(){b.disabled=false;b.textContent='Probar de nuevo';}).anularEscaneo(CLAVE,b.dataset.id);
+  }
+});
+document.addEventListener('change',function(e){if(e.target.className==='efoto'&&e.target.files[0])fotoQR(e.target.files[0]);});
+document.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.p)$('etot').textContent=nro(suma([].slice.call(document.querySelectorAll('[data-p]')),function(i){return Number(i.value)||0;}));});
+document.addEventListener('submit',function(e){
+  var q=e.target.dataset.fe;if(!q)return;e.preventDefault();
+  function v(i){return $(i)?$(i).value.trim():'';}function n(i){return Number(v(i)||0);}
+  function mal(t){$('ee').textContent=t;}
+  var rt=(document.querySelector('[name=et]:checked')||{}).value,o=E.o,c=n('ec'),co=v('eco');
+  if(['ec','ep','ert','edv','edo'].some(function(i){return $(i)&&n(i)%1;}))return mal('Las cantidades tienen que ser números enteros.');
+  if(q==='escribir'){
+    var f=v('ef').replace(/\D/g,''),l=v('el'),p=n('ep');
+    if(f.length>=3)return buscarE({factura:f,local:(E.q||{}).local,panes:(E.q||{}).panes,det:(E.q||{}).det});
+    if(!l||!p)return mal('Escribí el número de factura. Si no tiene, el local y los panes.');
+    var x=(ESC&&ESC.ab||[]).map(conCola).filter(function(o){return localE(o.local)===localE(l)&&o.panes===p;}),d=(E.q||{}).det||'';
+    if(x.length)return buscarE({local:l,panes:p,det:d});
+    E={paso:'ped',o:conCola({k:'S'+localE(l)+'|'+p,local:l,factura:'',panes:p,det:d,preg:!d,arm:[],man:1}),f:''};return pintar();
+  }
+  if(q==='datos'){if($('el'))o.local=v('el');if($('ep')){if(!n('ep'))return mal('Poné cuántos panes tiene el pedido.');o.panes=n('ep');}if($('ed'))o.det=v('ed');o.preg=false;return pintar();}
+  if(q==='retiro'){
+    var ps=[0,0,0,0,0,0];document.querySelectorAll('[data-p]').forEach(function(i){ps[+i.dataset.p]=Number(i.value)||0;});
+    if(ps.some(function(n){return n<0||n%1;}))return mal('Las cantidades tienen que ser números enteros.');
+    if(!tot(ps)&&!n('ert')&&!n('edv'))return mal('Poné los panes y los cajones.');
+    if(tot(ps)&&!n('ert'))return mal('Faltan los cajones que retiraste.');
+    var ul=ESC&&ESC.mios.filter(function(x){return x.tipo==='Retiro'&&!x.anulado&&x.fecha===ESC.hoy;})[0];
+    if(ul&&!confirm('Hoy ya registraste un retiro a las '+ul.hora.slice(0,5)+'. ¿Este es otro?'))return;
+    return guardarE({tipo:'Retiro',p:ps,ret:n('ert'),dev:n('edv'),recibe:v('er'),com:co});
+  }
+  if(q==='viaje')return guardarE({tipo:E.t,cant:1,com:co});
+  if(c<1)return mal('Poné la cantidad.');
+  if(q==='dev')return guardarE({tipo:'Devolución',local:v('el'),cant:c,recibe:v('er'),com:co});
+  if(q==='panes')return guardarE({tipo:rt,cant:c,com:co});
+  if(q==='parte')return guardarE(delPed('Armado',c,{com:co}));
+  if(q==='rearm')return guardarE(delPed('Rearmado',c,{motivo:v('em')}));
+  if(q==='ent'){
+    if(o.det!=='Transportadora'&&c<o.panes&&!co)return mal('Entregaste menos panes que el pedido: escribí por qué.');
+    guardarE(delPed('Entrega',c,{recibe:v('er'),com:co,devol:n('edo'),dem:$('edem')&&$('edem').checked?1:0}));
+  }
+});
+
+document.addEventListener('visibilitychange',function(){if(document.hidden&&E.paso==='vivo'){pararCam();E={paso:'ini'};pintar();}});
+$('salir').addEventListener('click',function(){pedirClave();});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='fentrada')return;e.preventDefault();
+  var c=$('centrada').value;$('bentrar').disabled=true;$('bentrar').textContent='Entrando…';$('eentrada').textContent='';
+  google.script.run.withSuccessHandler(function(r){
+    if(!r)return pedirClave('La contraseña no es correcta.');
+    CLAVE=c;CH={n:r.chofer};D={hoy:r.hoy};ESC=r;E={paso:'ini'};$('centrada').value='';$('quien').textContent=r.chofer;$('entrada').style.display='none';pintar();enviar();
+  }).withFailureHandler(function(x){pedirClave(/ESPERA/.test(x&&x.message||'')?'Hubo muchos intentos fallidos. Esperá 5 minutos y probá de nuevo.':'No se pudo entrar. Revisá la señal y probá de nuevo.');}).inicioEscaneo(c);
+});
+$('centrada').focus();
+</script>
+</body>
+</html>
