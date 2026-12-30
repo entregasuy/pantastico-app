@@ -43,7 +43,7 @@ button:focus-visible{outline:3px solid var(--azul2);outline-offset:2px}
 .esc{display:grid;gap:14px;max-width:560px;width:100%}.eb{all:unset;box-sizing:border-box;display:block;width:100%;padding:18px;border-radius:14px;border:1px solid #CBD6E3;background:#fff;cursor:pointer;text-align:center}.eb b{display:block;font-size:17px;color:var(--navy)}.eb span{display:block;font-size:13px;color:var(--gris);margin-top:3px}.eb .efoto{position:absolute;width:1px;height:1px;opacity:0}.eb:focus-within{outline:3px solid var(--azul2);outline-offset:2px}.eb.si{background:var(--navy);border-color:var(--navy)}.eb.si b{color:#fff}.eb.si span{color:#D5E1EF}.eb:focus-visible{outline:3px solid var(--azul2);outline-offset:2px}
 .e2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.em{padding:14px 16px;border-radius:12px;line-height:1.5;font-size:15px}.em.si{background:#E3F4EA;color:#0F5A30}.em.no{background:#FDE7EA;color:#A11C13}.em.av{background:#FFF1DB;color:#6E3C00}.em.pr{background:#E1EEFA;color:var(--navy);font-size:18px}
 .ff{padding:18px;display:grid;gap:14px;line-height:1.5}.ff label{font-weight:600;font-size:15px}.ff small{font-weight:400}.ff input:not([type=checkbox]):not([type=radio]),.ff select{display:block;width:100%;height:50px;margin-top:6px;font-size:18px}.ff p{margin:0}.ff p:empty{display:none}.ff h2.el{font-size:22px}.ff .btn,.esc>.btn{text-align:center}.ff .ck{display:flex;align-items:center;gap:10px}.ck input{width:22px;height:22px;margin:0}.ef{display:grid;gap:10px}.eg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ff summary{cursor:pointer;color:var(--azul);font-weight:600;padding:6px 0}.ff details label{display:block;margin-top:10px}
-.rd{display:grid;gap:10px}.rd label{position:relative}.rd input{position:absolute;opacity:0}.rd span{display:block;padding:15px;border:1px solid #CBD6E3;border-radius:12px;text-align:center}.rd input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.rd input:focus-visible+span{outline:3px solid var(--azul2);outline-offset:2px}
+.rd{display:grid;gap:10px}.pr2{display:grid;gap:10px}.pr2 .rd{grid-template-columns:1fr 1fr}.rd label{position:relative}.rd input{position:absolute;opacity:0}.rd span{display:block;padding:15px;border:1px solid #CBD6E3;border-radius:12px;text-align:center}.rd input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.rd input:focus-visible+span{outline:3px solid var(--azul2);outline-offset:2px}
 .er{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid #EDF1F6}.er span{display:block;font-size:13px;color:var(--gris);margin-top:2px}.er span.dif{color:var(--rojo)}.er.an b{text-decoration:line-through;font-weight:500}
 
 .visor{position:relative;border-radius:14px;overflow:hidden;background:#0B1F38;aspect-ratio:3/4;max-height:66vh;width:100%}
@@ -236,7 +236,7 @@ function volver(){return '<button type="button" class="btn" data-e="ini">Volver<
 function pie(t){return '<p id="ee" class="dif" role="alert"></p><div class="ef"><button type="submit" class="eb si"><b>'+t+'</b></button>'+volver()+'</div>';}
 function filaE(x,pe){
   var hoy=x.fecha===(ESC&&ESC.hoy),t=pe?new Date(x.t).toTimeString().slice(0,5):(hoy?'':fd(x.fecha)+' ')+x.hora.slice(0,5);
-  return '<div class="er'+(x.anulado?' an':'')+'"><div><b>'+esc(nomE(x).replace(/^./,function(c){return c.toUpperCase();}))+'</b><span>'+t+(x.factura?', factura '+esc(x.factura):'')+(x.tipo==='Retiro'?', cajones: '+nro(x.ret==null?x.retirados:x.ret)+' retirados, '+nro(x.dev==null?x.devueltos:x.dev)+' devueltos':'')+(x.devol||x.devolucion?', te devolvieron '+nro(x.devol||x.devolucion)+' panes':'')+(TDEV[x.tipo]&&(x.com||x.comentario)?', '+esc(x.com||x.comentario):'')+(x.anulado?', anulado':'')+(pe&&!x.err?', sin enviar':'')+'</span>'+(x.err?'<span class="dif">No se guardó: '+esc(x.err)+'</span>':'')+'</div>'+(x.err?'<button class="btn" data-e="quitar" data-id="'+esc(x.id)+'">Quitar</button>':!pe&&hoy&&!x.anulado?'<button class="btn" data-e="anular" data-id="'+esc(x.id)+'">Anular</button>':'')+'</div>';
+  return '<div class="er'+(x.anulado?' an':'')+'"><div><b>'+esc(nomE(x).replace(/^./,function(c){return c.toUpperCase();}))+'</b><span>'+t+(x.factura?', factura '+esc(x.factura):'')+(x.tipo==='Retiro'?', cajones: '+nro(x.ret==null?x.retirados:x.ret)+' retirados, '+nro(x.dev==null?x.devueltos:x.dev)+' devueltos':'')+(x.devol||x.devolucion?(x.tipo==='Retiro'?', devolviste ':', te devolvieron ')+nro(x.devol||x.devolucion)+' panes':'')+(TDEV[x.tipo]&&(x.com||x.comentario)?', '+esc(x.com||x.comentario):'')+(x.anulado?', anulado':'')+(pe&&!x.err?', sin enviar':'')+'</span>'+(x.err?'<span class="dif">No se guardó: '+esc(x.err)+'</span>':'')+'</div>'+(x.err?'<button class="btn" data-e="quitar" data-id="'+esc(x.id)+'">Quitar</button>':!pe&&hoy&&!x.anulado?'<button class="btn" data-e="anular" data-id="'+esc(x.id)+'">Anular</button>':'')+'</div>';
 }
 V.esc=function(){return '<div class="esc">'+(PASOS[E.paso]||PASOS.ini)()+'</div>';};
 var PASOS={
@@ -272,22 +272,24 @@ var PASOS={
     if(E.f==='arm')return h+'</section><div class="em pr"><b>¿Armaste todo?</b> '+(o.a?'Faltan '+nro(f)+' panes.':'Son '+nro(f)+' panes.')+'</div><div class="e2">'+be('todo','Sí, armé los '+nro(f),'','si')+be('parte','No, una parte')+'</div>'+volver();
     if(E.f==='parte')return h+'</section><form class="card ff" data-fe="parte">'+campo('¿Cuántos panes armaste?',num('ec',null,'required max="'+f+'"'))+campo('¿Qué faltó?','<input id="eco" maxlength="300" placeholder="Ej: 10 sin sal">')+pie('Guardar armado')+'</form>';
     if(E.f==='rearm')return h+'</section><form class="card ff" data-fe="rearm">'+campo('¿Por qué se volvió a armar?','<input id="em" maxlength="200" required placeholder="Ej: panes con fecha vieja">')+campo('Panes que armaste',num('ec',t,'required max="'+t+'"'))+pie('Guardar')+'</form>';
-    return h+'</section><form class="card ff" data-fe="ent">'+(tr?campo('Cajas que entregaste',num('ec',null,'required max="500"')):campo('Panes que entregaste',num('ec',t,'required max="'+t+'"')))+campo('¿Quién recibió?'+(tr?' <small>(si se sabe)</small>':''),'<input id="er" maxlength="60" autocomplete="off"'+(tr?'':' required')+'>')+(tr?'':campo('Panes que te devolvieron <small>(si hay)</small>',num('edo',null,'placeholder="0"')))+campo('Comentario <small>(obligatorio si entregaste menos)</small>','<input id="eco" maxlength="300">')+(/^(Cadena|Comercio)$/.test(o.det)?'<label class="ck"><input type="checkbox" id="edem"> Hubo demora</label>':'')+pie('Guardar entrega')+'</form>';
+    return h+'</section><form class="card ff" data-fe="ent">'+(tr?campo('Cajas que entregaste',num('ec',null,'required max="500"')):campo('Panes que entregaste',num('ec',t,'required max="'+t+'"')))+campo('¿Quién recibió?'+(tr?' <small>(si se sabe)</small>':''),'<input id="er" maxlength="60" autocomplete="off"'+(tr?'':' required')+'>')+(tr?'':'<div class="pr2"><b>¿Te devolvieron pan?</b><div class="rd"><label><input type="radio" name="dv" value="no" required><span>No</span></label><label><input type="radio" name="dv" value="si" required><span>Sí</span></label></div><div id="cdv" hidden>'+campo('¿Cuántos panes te devolvieron?',num('edo'))+'</div></div>')+campo('Comentario <small>(obligatorio si entregaste menos)</small>','<input id="eco" maxlength="300">')+(/^(Cadena|Comercio)$/.test(o.det)?'<label class="ck"><input type="checkbox" id="edem"> Hubo demora</label>':'')+pie('Guardar entrega')+'</form>';
   },
   retiro:function(){
-    return '<form class="card ff" data-fe="retiro"><h2>Retiro de planta</h2><div class="eg">'+ORD.map(function(i){return campo(TIPOS[i],num('p'+i,null,'data-p="'+i+'" placeholder="0"'));}).join('')+'</div><div class="em av">Total: <b id="etot">0</b> panes</div><div class="eg">'+campo('Cajones que retiramos',num('ert',null,'required'))+campo('Cajones que devolvemos',num('edv',null,'required'))+'</div>'+campo('¿Quién entregó en planta?','<input id="er" maxlength="60" autocomplete="off">')+campo('Comentario o vencimientos','<input id="eco" maxlength="300">')+pie('Guardar retiro')+'</form>'+(ESC?'<div class="pie" style="padding:0">Cajones sin devolver, según lo registrado acá: <b>'+nro(ESC.caj)+'</b></div>':'');
+    return '<form class="card ff" data-fe="retiro"><h2>Retiro de planta</h2><div class="eg">'+ORD.map(function(i){return campo(TIPOS[i],num('p'+i,null,'data-p="'+i+'" placeholder="0"'));}).join('')+'</div><div class="em av">Total: <b id="etot">0</b> panes</div><div class="eg">'+campo('Cajones que retiramos',num('ert',null,'required'))+campo('Cajones que devolvemos',num('edv',null,'required'))+'</div>'+campo('Pan que devolvemos a planta <small>(si hay)</small>',num('edo',null,'placeholder="0"'))+campo('¿De qué es ese pan? <small>(si hay)</small>','<input id="edq" maxlength="120" autocomplete="off" placeholder="Ej: 6 devoluciones, 2 pinchados">')+campo('¿Quién entregó en planta?','<input id="er" maxlength="60" autocomplete="off">')+campo('Comentario o vencimientos','<input id="eco" maxlength="300">')+pie('Guardar retiro')+'</form>'+(ESC?'<div class="pie" style="padding:0">Cajones sin devolver, según lo registrado acá: <b>'+nro(ESC.caj)+'</b></div>':'');
   },
   dev:function(){var g={};(ESC?ESC.ab:[]).forEach(function(o){if(o.local)g[o.local]=1;});return '<form class="card ff" data-fe="dev"><h2>Devolución de un cliente</h2><div>Si también le entregás, anotala al registrar la entrega.</div>'+campo('Cliente','<input id="el" list="elocs" maxlength="60" autocomplete="off" required value="'+esc(E.local||'')+'"><datalist id="elocs">'+Object.keys(g).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist>')+campo('Panes que te devolvieron',num('ec',null,'required'))+campo('¿Quién te los dio?','<input id="er" maxlength="60" autocomplete="off">')+campo('Comentario','<input id="eco" maxlength="300" placeholder="Ej: número de nota de devolución">')+pie('Guardar devolución')+'</form>';},
-  viaje:function(){var v=E.t==='Volqueta';return '<form class="card ff" data-fe="viaje"><h2>Dejé devoluciones en '+(v?'la volqueta':'el depósito')+'</h2><div>Se cuenta una vez. Si vas de nuevo, registralo de nuevo.</div>'+campo('¿De qué clientes eran?','<input id="eco" maxlength="300" autocomplete="off" value="'+esc(sinDejar())+'">')+pie('Guardar')+'</form>';},
+  viaje:function(){var v=E.t==='Volqueta',l=sinDejar();return '<form class="card ff" data-fe="viaje"><h2>Dejé devoluciones en '+(v?'la volqueta':'el depósito')+'</h2><div>Se cuenta una vez. Si vas de nuevo, registralo de nuevo.</div>'+(l.length?'<div class="em av"><b>Te dieron devolución estos clientes.</b> Dejá marcados los que dejaste acá.</div>'+l.map(function(s){return '<label class="ck"><input type="checkbox" name="dl" checked value="'+esc(s)+'"> '+esc(s)+' panes</label>';}).join(''):'')+campo(l.length?'Otros clientes o comentario':'¿De qué clientes eran?','<input id="eco" maxlength="150" autocomplete="off">')+pie('Guardar')+'</form>';},
   panes:function(){return '<form class="card ff" data-fe="panes"><h2>Otros panes</h2>'+radios(TPAN)+campo('Cantidad de panes',num('ec',null,'required'))+campo('Comentario','<input id="eco" maxlength="300">')+pie('Guardar')+'</form>';}
 };
-/* Las devoluciones que juntó el chofer desde la última vez que dejó en volqueta o depósito */
+/* Las devoluciones que juntó el chofer y todavía no dejó en volqueta o depósito */
 function sinDejar(){
-  var l=miCola().filter(function(x){return !x.err;}).reverse().concat(ESC?ESC.mios.filter(function(x){return !x.anulado;}):[]),r=[];
-  for(var i=0;i<l.length&&!TDEV[l[i].tipo];i++){var x=l[i],n=x.tipo==='Devolución'?(x.cant||x.cantidad):(x.devol||x.devolucion);if(n)r.unshift(x.local+' '+n);}
-  return r.join(', ').slice(0,300);
-}
-function radios(m){return '<div class="rd">'+Object.keys(m).map(function(k){return '<label><input type="radio" name="et" value="'+k+'" required><span>'+m[k]+'</span></label>';}).join('')+'</div>';}
+  var l=(ESC?ESC.mios.filter(function(x){return !x.anulado;}).reverse():[]).concat(miCola().filter(function(x){return !x.err;})),r=[];
+  l.forEach(function(x){
+    if(TDEV[x.tipo]){var c=', '+(x.com||x.comentario||'')+', ';r=r.filter(function(s){var i=c.indexOf(', '+s+', ');if(i<0)return true;c=c.slice(0,i)+c.slice(i+s.length+2);return false;});return;}
+    var n=x.tipo==='Devolución'?(x.cant||x.cantidad):x.tipo==='Entrega'?(x.devol||x.devolucion):0;if(n)r.push((x.local||'Factura '+x.factura)+' '+n);
+  });
+  return r;
+}function radios(m){return '<div class="rd">'+Object.keys(m).map(function(k){return '<label><input type="radio" name="et" value="'+k+'" required><span>'+m[k]+'</span></label>';}).join('')+'</div>';}
 function delPed(tipo,cant,mas){var o=E.o;return Object.assign({tipo:tipo,k:o.k,local:o.local,factura:o.factura||'',entrega:o.entrega||'',panes:o.panes,det:o.det,cant:cant},mas);}
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-e]');if(!b||!D||S.v!=='esc')return;var a=b.dataset.e;
@@ -307,7 +309,7 @@ document.addEventListener('click',function(e){
     google.script.run.withSuccessHandler(function(r){if(!CLAVE)return;if(!r)return pedirClave('Tu contraseña cambió. Volvé a entrar.');if(r.error){E.msg=r.error;E.ok=0;}else{ESC=r;E.msg='Registro anulado.';E.ok=1;}if(S.v==='esc'&&E.paso==='ini')pintar();}).withFailureHandler(function(){b.disabled=false;b.textContent='Probar de nuevo';}).anularEscaneo(CLAVE,b.dataset.id);
   }
 });
-document.addEventListener('change',function(e){if(e.target.className==='efoto'&&e.target.files[0])fotoQR(e.target.files[0]);});
+document.addEventListener('change',function(e){if(e.target.name==='dv'){var s=e.target.value==='si';$('cdv').hidden=!s;if(s)$('edo').focus();}if(e.target.className==='efoto'&&e.target.files[0])fotoQR(e.target.files[0]);});
 document.addEventListener('input',function(e){if(e.target.dataset&&e.target.dataset.p)$('etot').textContent=nro(suma([].slice.call(document.querySelectorAll('[data-p]')),function(i){return Number(i.value)||0;}));});
 document.addEventListener('submit',function(e){
   var q=e.target.dataset.fe;if(!q)return;e.preventDefault();
@@ -327,21 +329,24 @@ document.addEventListener('submit',function(e){
   if(q==='retiro'){
     var ps=[0,0,0,0,0,0];document.querySelectorAll('[data-p]').forEach(function(i){ps[+i.dataset.p]=Number(i.value)||0;});
     if(ps.some(function(n){return n<0||n%1;}))return mal('Las cantidades tienen que ser números enteros.');
-    if(!tot(ps)&&!n('ert')&&!n('edv'))return mal('Poné los panes y los cajones.');
+    if(n('edo')<0)return mal('Revisá los panes que devolvemos.');
+    if(v('edq')&&!n('edo'))return mal('Poné cuántos panes devolvemos a planta.');
+    if(!tot(ps)&&!n('ert')&&!n('edv')&&!n('edo'))return mal('Poné los panes y los cajones.');
     if(tot(ps)&&!n('ert'))return mal('Faltan los cajones que retiraste.');
     var ul=ESC&&ESC.mios.filter(function(x){return x.tipo==='Retiro'&&!x.anulado&&x.fecha===ESC.hoy;})[0];
     if(ul&&!confirm('Hoy ya registraste un retiro a las '+ul.hora.slice(0,5)+'. ¿Este es otro?'))return;
-    return guardarE({tipo:'Retiro',p:ps,ret:n('ert'),dev:n('edv'),recibe:v('er'),com:co});
+    return guardarE({tipo:'Retiro',p:ps,ret:n('ert'),dev:n('edv'),devol:n('edo'),recibe:v('er'),com:[v('edq')?'Pan devuelto: '+v('edq'):'',co].filter(Boolean).join('. ')});
   }
-  if(q==='viaje')return guardarE({tipo:E.t,cant:1,com:co});
+  if(q==='viaje')return guardarE({tipo:E.t,cant:1,com:[].slice.call(document.querySelectorAll('[name=dl]:checked')).map(function(i){return i.value;}).concat(co||[]).join(', ')});
   if(c<1)return mal('Poné la cantidad.');
   if(q==='dev')return guardarE({tipo:'Devolución',local:v('el'),cant:c,recibe:v('er'),com:co});
   if(q==='panes')return guardarE({tipo:rt,cant:c,com:co});
   if(q==='parte')return guardarE(delPed('Armado',c,{com:co}));
   if(q==='rearm')return guardarE(delPed('Rearmado',c,{motivo:v('em')}));
   if(q==='ent'){
+    var dv=(document.querySelector('[name=dv]:checked')||{}).value==='si';if(dv&&n('edo')<1)return mal('Poné cuántos panes te devolvieron.');
     if(o.det!=='Transportadora'&&c<o.panes&&!co)return mal('Entregaste menos panes que el pedido: escribí por qué.');
-    guardarE(delPed('Entrega',c,{recibe:v('er'),com:co,devol:n('edo'),dem:$('edem')&&$('edem').checked?1:0}));
+    guardarE(delPed('Entrega',c,{recibe:v('er'),com:co,devol:dv?n('edo'):0,dem:$('edem')&&$('edem').checked?1:0}));
   }
 });
 
